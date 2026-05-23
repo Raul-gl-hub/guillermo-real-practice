@@ -1,0 +1,25 @@
+{
+  "name": "guillermo-real-practice",
+  "version": "1.0.0",
+  "description": "Práctica realista Node.js/Express simulando app interna conectada a ecommerce tipo Shopify.",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js",
+    "check": "node -c src/index.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "webhooks",
+    "shopify",
+    "practice"
+  ],
+  "author": "Raul Guevara",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2"
+  }
+}
