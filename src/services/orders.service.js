@@ -12,9 +12,7 @@ const processCreatedOrder = async (shopifyOrder) => {
     total_price: shopifyOrder.total_price || "0.00",
     currency: shopifyOrder.currency || "USD",
     customer_name: getCustomerName(shopifyOrder.customer),
-    // BUG INTENCIONAL:
-    // Esta línea falla si line_items no viene en el payload.
-    items_count: shopifyOrder.line_items.length,
+    items_count: getItemsCount(shopifyOrder.line_items),
     raw_payload: shopifyOrder,
     received_at: new Date().toISOString(),
   };
@@ -34,6 +32,14 @@ const getCustomerName = (customer) => {
   const fullName = `${firstName} ${lastName}`.trim();
 
   return fullName || "Unknown customer";
+};
+
+const getItemsCount = (lineItems) => {
+  if (!Array.isArray(lineItems)) {
+    return 0;
+  }
+
+  return lineItems.length;
 };
 
 module.exports = {
