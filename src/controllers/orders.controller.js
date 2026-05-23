@@ -24,6 +24,7 @@ const listOrders = async (req, res) => {
 const getOrderById = async (req, res) => {
   try {
     const { id } = req.params;
+
     const order = ordersMemory.getOrderByShopifyId(id);
 
     if (!order) {
@@ -49,7 +50,47 @@ const getOrderById = async (req, res) => {
   }
 };
 
+const getOrderSummaryById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const order = ordersMemory.getOrderByShopifyId(id);
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
+    }
+
+    const summary = {
+      shopify_id: order.shopify_id,
+      order_name: order.order_name,
+      customer_name: order.customer_name,
+      total_price: order.total_price,
+      currency: order.currency,
+      items_count: order.items_count,
+      received_at: order.received_at,
+    };
+
+    return res.status(200).json({
+      success: true,
+      message: "Order summary retrieved successfully",
+      data: summary,
+    });
+  } catch (error) {
+    console.error("Error getting order summary:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Error getting order summary",
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   listOrders,
   getOrderById,
+  getOrderSummaryById,
 };

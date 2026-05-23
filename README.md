@@ -32,6 +32,7 @@ npm run dev
 
 ## Endpoints actuales
 
+
 ### Health check
 
 ```http
@@ -55,6 +56,11 @@ GET /orders
 ```http
 GET /orders/:id
 ```
+
+### Obtener resumen de orden por ID
+
+```http
+GET /orders/:id/summary
 
 ## Nota importante
 
